@@ -1,1 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Пранк: Вечный Егор</title>
+    <style>
+        body {
+            margin: 0;
+            background-color: #1a1a1a;
+            overflow: hidden; /* Чтобы страница не росла бесконечно вниз */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial Black', sans-serif;
+        }
 
+        .message {
+            position: absolute;
+            color: #ff0000;
+            font-size: 6rem;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            transform: translate(-50%, -50%);
+            /* Анимация только для появления */
+            animation: popIn 0.3s ease-out forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="container"></div>
+
+    <script>
+        const container = document.getElementById('container');
+
+        function createMessage() {
+            const msg = document.createElement('div');
+            msg.className = 'message';
+            msg.innerText = 'ЕГОР ЛОХ';
+            
+            // Немного случайного смещения, чтобы создавался эффект объема
+            const offset = () => (Math.random() - 0.5) * 20; 
+            msg.style.left = `calc(50% + ${offset()}px)`;
+            msg.style.top = `calc(50% + ${offset()}px)`;
+            
+            // Случайный цвет (опционально, можно оставить только красный)
+            // msg.style.color = `hsl(${Math.random() * 360}, 100%, 50%)`;
+
+            container.appendChild(msg);
+        }
+
+        // Создавать новую надпись каждые 500 миллисекунд (0.5 сек)
+        setInterval(createMessage, 500);
+    </script>
+</body>
+</html>
